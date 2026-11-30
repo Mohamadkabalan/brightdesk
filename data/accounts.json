@@ -1,0 +1,128 @@
+[
+  {
+    "account_id": "ACC-10",
+    "company": "Acme Retail",
+    "owner_email": "maria.lopez@acme-retail.example",
+    "plan": "team",
+    "billing": "monthly",
+    "agents": 6,
+    "region": "us",
+    "status": "active",
+    "renewal_date": "2026-11-03",
+    "invoices": [
+      {
+        "id": "INV-2210",
+        "date": "2026-10-03",
+        "amount": 114.0,
+        "status": "paid"
+      },
+      {
+        "id": "INV-2214",
+        "date": "2026-10-03",
+        "amount": 114.0,
+        "status": "paid"
+      },
+      {
+        "id": "INV-2101",
+        "date": "2026-09-03",
+        "amount": 114.0,
+        "status": "paid"
+      }
+    ]
+  },
+  {
+    "account_id": "ACC-21",
+    "company": "Northwind",
+    "owner_email": "ops@northwind.example",
+    "plan": "enterprise",
+    "billing": "annual",
+    "agents": 40,
+    "region": "eu",
+    "status": "active",
+    "renewal_date": "2027-03-01",
+    "invoices": [
+      {
+        "id": "INV-1500",
+        "date": "2026-03-01",
+        "amount": 38400.0,
+        "status": "paid"
+      }
+    ]
+  },
+  {
+    "account_id": "ACC-33",
+    "company": "PixelForge",
+    "owner_email": "dev@pixelforge.example",
+    "plan": "team",
+    "billing": "annual",
+    "agents": 4,
+    "region": "us",
+    "status": "active",
+    "renewal_date": "2027-01-15",
+    "invoices": [
+      {
+        "id": "INV-1702",
+        "date": "2026-01-15",
+        "amount": 760.0,
+        "status": "paid"
+      }
+    ]
+  },
+  {
+    "account_id": "ACC-45",
+    "company": "Umbrella Corp",
+    "owner_email": "finance@umbrella.example",
+    "plan": "business",
+    "billing": "annual",
+    "agents": 12,
+    "region": "us",
+    "status": "active",
+    "renewal_date": "2027-10-15",
+    "invoices": [
+      {
+        "id": "INV-2190",
+        "date": "2026-10-15",
+        "amount": 5880.0,
+        "status": "paid"
+      }
+    ]
+  },
+  {
+    "account_id": "ACC-52",
+    "company": "Tiny Bakery",
+    "owner_email": "owner@tinybakery.example",
+    "plan": "team",
+    "billing": "monthly",
+    "agents": 2,
+    "region": "us",
+    "status": "active",
+    "renewal_date": "2026-11-08",
+    "invoices": [
+      {
+        "id": "INV-2230",
+        "date": "2026-10-08",
+        "amount": 38.0,
+        "status": "paid"
+      }
+    ]
+  },
+  {
+    "account_id": "ACC-60",
+    "company": "Frontline",
+    "owner_email": "lee@frontline.example",
+    "plan": "business",
+    "billing": "monthly",
+    "agents": 8,
+    "region": "us",
+    "status": "past_due",
+    "renewal_date": "2026-10-20",
+    "invoices": [
+      {
+        "id": "INV-2250",
+        "date": "2026-10-20",
+        "amount": 392.0,
+        "status": "failed"
+      }
+    ]
+  }
+]

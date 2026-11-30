@@ -20,6 +20,7 @@ from pydantic import SecretStr, ValidationError  # Secret wrapper + the error fo
 
 from brightdesk import __version__  # The package version defined in __init__.py
 from brightdesk.config import Settings, get_settings  # Our typed configuration
+from brightdesk.doctor import cmd_doctor
 
 # Every subcommand handler takes the parsed arguments and the settings and returns an exit code.
 Handler = Callable[[argparse.Namespace, Settings], int]
@@ -105,6 +106,9 @@ def build_parser() -> argparse.ArgumentParser:
     info = commands.add_parser("info", help="Show the configuration with secrets masked.")
     info.add_argument("--json", action="store_true", help="print info in json format")
     info.set_defaults(handler=cmd_info)
+
+    doctor = commands.add_parser("doctor", help="Check that the workbench is set up safely.")
+    doctor.set_defaults(handler=cmd_doctor)
 
     return parser
 
