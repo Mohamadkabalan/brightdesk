@@ -30,3 +30,11 @@ def print_stream(chunks: Iterable[str], out: TextIO = sys.stdout) -> str:
         pieces.append(chunk)
     out.write("\n")
     return "".join(pieces)  # str.join is much faster than += in a loop
+
+def iter_batches[T](items: Iterable[T], size: int) -> Iterator[list[T]]:
+    """Group any iterable into lists of `size` (the last batch may be smaller)."""
+    if size < 1:  # batched() would raise too, but our message is clearer
+        raise ValueError("size must be at least 1")
+    # strict=False: a short last batch is fine (strict=True would raise ValueError instead).
+    for batch in itertools.batched(items, size, strict=False):  # batched yields tuples
+        yield list(batch)  # Lists are friendlier for callers that want to append or sort
