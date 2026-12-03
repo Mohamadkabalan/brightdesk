@@ -1,4 +1,8 @@
 # --- Exercise 2.3 (new idea: model_json_schema as an LLM contract) -------------------------------
+import json
+from typing import Self, Any, Literal
+from pydantic import BaseModel, ConfigDict, Field, model_validator  
+ 
 
 
 class TriageDraft(BaseModel):
@@ -15,6 +19,13 @@ class TriageDraft(BaseModel):
     needs_human: bool = Field(description="True if an agent must handle this personally.")
     summary: str = Field(description="One sentence, at most 20 words, in English.")
 
+class CheckedTriage(TriageDraft):
+    @model_validator(mode="after")
+    def critical_needs_human(self) -> Self:
+        """Critical tickets must always reach a person."""
+        if self.urgency == "critical" and not self.needs_human:
+            raise ValueError("critical tickets must have needs_human=true")
+        return self  # An after-validator must return the (possibly modified) instance
 
 def schema_for_llm(model: type[BaseModel]) -> dict[str, Any]:
     """Return the model's JSON Schema, refusing models an LLM would struggle to fill in."""
