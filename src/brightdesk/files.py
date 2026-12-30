@@ -1,5 +1,7 @@
 # --- Exercise 2.5 (new idea: an atomic-write context manager) ------------------------------------
-
+from contextlib import contextmanager
+from pathlib import Path
+from typing import Iterator, TextIO
 
 @contextmanager
 def atomic_write(path: str | Path) -> Iterator[TextIO]:

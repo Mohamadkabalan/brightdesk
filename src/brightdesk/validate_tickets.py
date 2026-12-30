@@ -10,7 +10,7 @@ from pathlib import Path  # File paths
 from pydantic import BaseModel, Field  # The report is a model, so it can be dumped as JSON
 
 from .errors import DataError  # Our exception for unreadable input
-from .exercises import atomic_write  # Exercise 2.5: never leave a half-written output file
+from brightdesk.files import atomic_write  # Exercise 2.5: never leave a half-written output file
 from .jsonl import load_tickets  # The lenient loader from Section 2.5
 from .log_setup import configure_logging  # Logging is configured at the entry point only
 
